@@ -16,7 +16,7 @@ jobs:
         run: git clone --depth 1 https://github.com/juce-framework/JUCE.git
 
       - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
 
       - name: Build
         run: cmake --build build --config Release
@@ -24,7 +24,7 @@ jobs:
       - name: Zip macOS plugins
         run: |
           cd build/GuitarStrumSequencer_artefacts/Release
-          zip -r "$GITHUB_WORKSPACE/GuitarStrumSequencer-macOS.zip" AU/*.component VST3/*.vst3
+          zip -ry "$GITHUB_WORKSPACE/GuitarStrumSequencer-macOS.zip" AU/*.component VST3/*.vst3 Standalone/*.app
 
       - name: Upload macOS
         uses: actions/upload-artifact@v4
