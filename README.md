@@ -77,4 +77,12 @@ Built plugins will be in `build/GuitarStrumSequencer_artefacts/Release/`.
 
 ## License
 
-MIT
+The source code in this repository is licensed under the [MIT License](LICENSE).
+
+Builds link against the [JUCE](https://github.com/juce-framework/JUCE) framework,
+which is not covered by that licence. JUCE 8 is dual-licensed under the
+[AGPLv3](https://www.gnu.org/licenses/agpl-3.0.en.html) and a
+[commercial JUCE licence](https://juce.com/legal/juce-8-licence/); the binaries
+distributed here are built under the AGPLv3 option. If you build and distribute
+your own version, the JUCE terms apply to you independently of the MIT licence
+above.
